@@ -48,9 +48,6 @@ def naive_search(text: str, pattern: str) -> tuple[list[int], int]:
             occurrences.append(i)
     return occurrences, comp
 
-    # TODO: двойной цикл; прерывать внутренний цикл при первом несовпадении
-    raise NotImplementedError
-
 
 def prefix_function(pattern: str) -> list[int]:
     """Префикс-функция шаблона: pi[i] — длина наибольшего собственного
@@ -58,8 +55,15 @@ def prefix_function(pattern: str) -> list[int]:
 
     Ожидаемая сложность построения: TODO (обосновать в отчёте).
     """
-    # TODO: реализовать за линейное время (переходы по pi при несовпадении)
-    raise NotImplementedError
+    pi = [0] * len(pattern)
+    for i in range(1, len(pattern)):
+
+        while j > 0 and pattern[j] != pattern[i]:
+            j = pi[j-1]
+
+        if pattern[j] == pattern[i]:
+            j += 1
+    return pi
 
 
 def kmp_search(text: str, pattern: str) -> tuple[list[int], int]:
