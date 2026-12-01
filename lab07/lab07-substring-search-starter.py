@@ -35,6 +35,19 @@ def naive_search(text: str, pattern: str) -> tuple[list[int], int]:
     Эталон для сверки остальных алгоритмов: прост настолько, что в его
     корректности легко убедиться. Считайте каждое сравнение символов.
     """
+    n = len(text)
+    m = len(pattern)
+    occurrences = []
+    comp = 0
+    for i in range(n-m + 1):
+        for j in range(m):
+            comp += 1
+            if text[i + j] != pattern[j]:
+                break
+        else:
+            occurrences.append(i)
+    return occurrences, comp
+
     # TODO: двойной цикл; прерывать внутренний цикл при первом несовпадении
     raise NotImplementedError
 
