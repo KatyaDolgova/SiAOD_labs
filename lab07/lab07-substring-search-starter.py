@@ -55,15 +55,18 @@ def prefix_function(pattern: str) -> list[int]:
 
     Ожидаемая сложность построения: TODO (обосновать в отчёте).
     """
+    n = len(pattern)
     pi = [0] * len(pattern)
-    for i in range(1, len(pattern)):
 
+    for i in range(1, n):
+        j= pi[i-1]
         while j > 0 and pattern[j] != pattern[i]:
-            j = pi[j-1]
-
-        if pattern[j] == pattern[i]:
-            j += 1
+            j = pi[j - 1]
+        if pattern[i] == pattern[j]:
+            j+=1
+        pi[i] = j
     return pi
+
 
 
 def kmp_search(text: str, pattern: str) -> tuple[list[int], int]:
@@ -72,6 +75,16 @@ def kmp_search(text: str, pattern: str) -> tuple[list[int], int]:
     После найденного вхождения продолжайте по префикс-функции —
     перекрывающиеся вхождения не должны теряться.
     """
+    j =0
+    pi = prefix_function(pattern)
+    for i in range(len(text)):
+        while j > 0 and text[i] != pattern[j]:
+            j= pi[j-1]
+        if text[i] == pattern[j]:
+            j += 1
+        if j >= len(pattern):
+            return i - j + 1
+    return None
     # TODO: использовать prefix_function; считать сравнения символов
     raise NotImplementedError
 
